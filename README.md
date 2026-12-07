@@ -37,7 +37,8 @@ Run the notebook top to bottom (Runtime → Run all):
 6. Smoke test: reloads the saved model and checks it reproduces the test predictions
 
 ## Expected runtime
-About 5–10 minutes on a standard Colab CPU. The neural networks, hyperparameter search and bootstrap cells take the longest.
+- **Dependency installation:** `pip install -r requirements.txt` may take several minutes on first setup, depending on download speed and platform.
+- **Notebook execution:** under one minute in our run on an NVIDIA GeForce RTX 5070; actual time depends on hardware. PyTorch uses CUDA when available and falls back to CPU, which may take longer.
 
 ## Final commit
 The final commit hash is listed in our OWL submission.
