@@ -13,7 +13,7 @@ https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction
 - `HeartFailurePrediction.ipynb` – the full project notebook (Stages 1–3), with outputs
 - `heart.csv` – the dataset
 - `requirements.txt` – Python packages needed
-- `stage2_final_model.joblib` – the saved final XGBoost model (checkpoint)
+- `models/stage2_final_model.joblib` – the saved final XGBoost model (checkpoint)
 - `stage2_hpo_trials.csv`, `stage2_comparison.csv` – saved Stage 2 tuning and comparison results
 
 ## Setup
@@ -25,14 +25,14 @@ pip install -r requirements.txt
 
 ## Data placement
 - **Colab:** upload `heart.csv` using the Files panel (left sidebar) so it appears at `/content/heart.csv`.
-- **Locally:** keep `heart.csv` in the same folder as the notebook and change the path in the loading cell to `"heart.csv"`.
+- **Locally:** keep `heart.csv` in the same folder as the notebook; the loading cell already reads `"heart.csv"`.
 
 ## Run order
 Run the notebook top to bottom (Runtime → Run all):
 1. Data loading, cleaning and exploratory plots
 2. Train/validation/test split (60/20/20, stratified, seed 42)
 3. Stage 1 baselines: Dummy, Logistic Regression, KNN
-4. Stage 2 models and tuning: MLP, Decision Tree, XGBoost; final model selection; checkpoint saved to `stage2_final_model.joblib`
+4. Stage 2 models and tuning: MLP, Decision Tree, XGBoost; final model selection; checkpoint saved to `models/stage2_final_model.joblib`
 5. Stage 3: 1D-CNN, final test evaluation, uncertainty, robustness and subgroup analysis
 6. Smoke test: reloads the saved model and checks it reproduces the test predictions
 
